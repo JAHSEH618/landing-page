@@ -6,6 +6,8 @@ const MAX_LEN = {
   id: 80,
 };
 
+const FEISHU_TIMEOUT_MS = 10000;
+
 function json(data, status) {
   return new Response(JSON.stringify(data), {
     status: status || 200,
@@ -68,7 +70,7 @@ export async function onRequest(context) {
     }
 
     if (request.method !== "POST") {
-      return json({ ok: false, error: "method_not_allowed", method: request.method }, 405);
+      return json({ ok: false, error: "method_not_allowed" }, 405);
     }
 
     let body;
@@ -100,6 +102,7 @@ export async function onRequest(context) {
     const envVars = readEnv(context);
     const webhookUrl = envVars.FEISHU_WEBHOOK_URL;
     if (!webhookUrl) {
+      console.error("[apply] FEISHU_WEBHOOK_URL is not configured");
       return json({ ok: false, error: "webhook_not_configured" }, 500);
     }
 
@@ -126,13 +129,20 @@ export async function onRequest(context) {
           {
             tag: "div",
             text: {
-              tag: "lark_md",
+              tag: "plain_text",
               content: [
-                "**公司/机构**：" + organization,
-                "**联系人**：" + name,
-                "**手机/邮箱**：" + contact,
-                "**最耗时工作**：\n" + work,
+                "公司/机构：" + organization,
+                "联系人：" + name,
+                "手机/邮箱：" + contact,
               ].join("\n"),
+            },
+          },
+          { tag: "hr" },
+          {
+            tag: "div",
+            text: {
+              tag: "plain_text",
+              content: "最耗时工作：\n" + work,
             },
           },
           {
@@ -155,15 +165,20 @@ export async function onRequest(context) {
       payload.sign = await signFeishu(timestamp, secret);
     }
 
+    const ctl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = ctl ? setTimeout(function () { ctl.abort(); }, FEISHU_TIMEOUT_MS) : 0;
+
     try {
       const resp = await fetch(webhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json; charset=utf-8" },
         body: JSON.stringify(payload),
+        signal: ctl ? ctl.signal : undefined,
       });
 
       if (!resp.ok) {
-        return json({ ok: false, error: "feishu_http_error", status: resp.status }, 502);
+        console.error("[apply] Feishu HTTP error:", resp.status);
+        return json({ ok: false, error: "feishu_http_error" }, 502);
       }
 
       let result = null;
@@ -181,28 +196,19 @@ export async function onRequest(context) {
             : null;
 
       if (code !== 0) {
-        return json({ ok: false, error: "feishu_api_error", code: code }, 502);
+        console.error("[apply] Feishu API error code:", code);
+        return json({ ok: false, error: "feishu_api_error" }, 502);
       }
 
       return json({ ok: true }, 200);
     } catch (err) {
-      return json(
-        {
-          ok: false,
-          error: "feishu_request_failed",
-          detail: String((err && err.message) || err),
-        },
-        502
-      );
+      console.error("[apply] Feishu request failed:", err && err.name ? err.name : err);
+      return json({ ok: false, error: "feishu_request_failed" }, 502);
+    } finally {
+      if (timer) clearTimeout(timer);
     }
   } catch (err) {
-    return json(
-      {
-        ok: false,
-        error: "runtime_error",
-        detail: String((err && err.message) || err),
-      },
-      500
-    );
+    console.error("[apply] Unexpected runtime error:", err);
+    return json({ ok: false, error: "runtime_error" }, 500);
   }
 }
