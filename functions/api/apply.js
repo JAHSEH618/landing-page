@@ -38,129 +38,135 @@ async function signFeishu(timestamp, secret) {
 }
 
 function formatTime(date) {
-  return new Intl.DateTimeFormat("zh-CN", {
-    timeZone: "Asia/Shanghai",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  }).format(date);
+  return new Date(date.getTime() + 8 * 3600 * 1000)
+    .toISOString()
+    .replace("T", " ")
+    .slice(0, 19);
 }
 
 export async function onRequestPost(context) {
-  const { request, env } = context;
-
-  let body;
   try {
-    body = await request.json();
-  } catch {
-    return json({ ok: false, error: "invalid_json" }, 400);
-  }
+    const request = context && context.request;
+    const env = (context && context.env) || {};
 
-  if (!body || typeof body !== "object") {
-    return json({ ok: false, error: "invalid_body" }, 400);
-  }
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return json({ ok: false, error: "invalid_json" }, 400);
+    }
 
-  // Honeypot field: silently accept bot submissions without notifying Feishu
-  if (typeof body.website === "string" && body.website.trim() !== "") {
-    return json({ ok: true }, 200);
-  }
+    if (!body || typeof body !== "object") {
+      return json({ ok: false, error: "invalid_body" }, 400);
+    }
 
-  const organization = clean(body.organization, MAX_LEN.organization);
-  const name = clean(body.name, MAX_LEN.name);
-  const contact = clean(body.contact, MAX_LEN.contact);
-  const work = clean(body.work, MAX_LEN.work);
-  const id = clean(body.id, MAX_LEN.id);
+    // Honeypot field: silently accept bot submissions without notifying Feishu
+    if (typeof body.website === "string" && body.website.trim() !== "") {
+      return json({ ok: true }, 200);
+    }
 
-  if (!organization || !name || !contact || !work) {
-    return json({ ok: false, error: "missing_fields" }, 400);
-  }
+    const organization = clean(body.organization, MAX_LEN.organization);
+    const name = clean(body.name, MAX_LEN.name);
+    const contact = clean(body.contact, MAX_LEN.contact);
+    const work = clean(body.work, MAX_LEN.work);
+    const id = clean(body.id, MAX_LEN.id);
 
-  const webhookUrl = env && env.FEISHU_WEBHOOK_URL;
-  if (!webhookUrl) {
-    return json({ ok: false, error: "webhook_not_configured" }, 500);
-  }
+    if (!organization || !name || !contact || !work) {
+      return json({ ok: false, error: "missing_fields" }, 400);
+    }
 
-  const ip =
-    request.headers.get("eo-connecting-ip") ||
-    request.headers.get("x-forwarded-for") ||
-    context.clientIp ||
-    "";
+    const webhookUrl = env.FEISHU_WEBHOOK_URL;
+    if (!webhookUrl) {
+      return json({ ok: false, error: "webhook_not_configured" }, 500);
+    }
 
-  const time = formatTime(new Date());
+    const ip =
+      (request.headers &&
+        (request.headers.get("eo-connecting-ip") ||
+          request.headers.get("x-forwarded-for"))) ||
+      context.clientIp ||
+      "";
 
-  const payload = {
-    msg_type: "interactive",
-    card: {
-      header: {
-        title: { tag: "plain_text", content: "EdgeBox 首批试用申请" },
-        template: "orange",
-      },
-      elements: [
-        {
-          tag: "div",
-          text: {
-            tag: "lark_md",
-            content: [
-              `**公司/机构**：${organization}`,
-              `**联系人**：${name}`,
-              `**手机/邮箱**：${contact}`,
-              `**最耗时工作**：\n${work}`,
-            ].join("\n"),
-          },
+    const time = formatTime(new Date());
+
+    const payload = {
+      msg_type: "interactive",
+      card: {
+        header: {
+          title: { tag: "plain_text", content: "EdgeBox 首批试用申请" },
+          template: "orange",
         },
-        {
-          tag: "note",
-          elements: [
-            {
-              tag: "plain_text",
+        elements: [
+          {
+            tag: "div",
+            text: {
+              tag: "lark_md",
               content: [
-                `时间：${time} (UTC+8)`,
-                id ? `ID：${id}` : "",
-                ip ? `IP：${ip}` : "",
-              ]
-                .filter(Boolean)
-                .join("  |  "),
+                `**公司/机构**：${organization}`,
+                `**联系人**：${name}`,
+                `**手机/邮箱**：${contact}`,
+                `**最耗时工作**：\n${work}`,
+              ].join("\n"),
             },
-          ],
-        },
-      ],
-    },
-  };
+          },
+          {
+            tag: "note",
+            elements: [
+              {
+                tag: "plain_text",
+                content: [
+                  `时间：${time} (UTC+8)`,
+                  id ? `ID：${id}` : "",
+                  ip ? `IP：${ip}` : "",
+                ]
+                  .filter(Boolean)
+                  .join("  |  "),
+              },
+            ],
+          },
+        ],
+      },
+    };
 
-  const secret = env && env.FEISHU_WEBHOOK_SECRET;
-  if (secret) {
-    const timestamp = String(Math.floor(Date.now() / 1000));
-    payload.timestamp = timestamp;
-    payload.sign = await signFeishu(timestamp, secret);
-  }
-
-  try {
-    const resp = await fetch(webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json; charset=utf-8" },
-      body: JSON.stringify(payload),
-    });
-
-    if (!resp.ok) {
-      return json({ ok: false, error: "feishu_http_error", status: resp.status }, 502);
+    const secret = env.FEISHU_WEBHOOK_SECRET;
+    if (secret) {
+      const timestamp = String(Math.floor(Date.now() / 1000));
+      payload.timestamp = timestamp;
+      payload.sign = await signFeishu(timestamp, secret);
     }
 
-    const result = await resp.json().catch(() => null);
-    const code = result && (result.code ?? result.StatusCode);
-    if (code !== 0) {
-      return json({ ok: false, error: "feishu_api_error", code }, 502);
-    }
+    try {
+      const resp = await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json; charset=utf-8" },
+        body: JSON.stringify(payload),
+      });
 
-    return json({ ok: true }, 200);
-  } catch {
-    return json({ ok: false, error: "feishu_request_failed" }, 502);
+      if (!resp.ok) {
+        return json({ ok: false, error: "feishu_http_error", status: resp.status }, 502);
+      }
+
+      const result = await resp.json().catch(() => null);
+      const code = result && (result.code ?? result.StatusCode);
+      if (code !== 0) {
+        return json({ ok: false, error: "feishu_api_error", code }, 502);
+      }
+
+      return json({ ok: true }, 200);
+    } catch (err) {
+      return json(
+        { ok: false, error: "feishu_request_failed", detail: String((err && err.message) || err) },
+        502
+      );
+    }
+  } catch (err) {
+    return json(
+      { ok: false, error: "runtime_error", detail: String((err && err.message) || err) },
+      500
+    );
   }
 }
 
-export function onRequest() {
+export async function onRequest() {
   return json({ ok: false, error: "method_not_allowed" }, 405);
 }
