@@ -1615,7 +1615,6 @@ body {
   background-color: var(--night);
 }
 .sb-motion .sb-xp.is-on.is-near .sb-xp__stage {
-  background-image: url(../img/xp/xp-col.png);
   background-repeat: no-repeat;
   background-position: 0 var(--xp-y);
   background-size: 100% var(--xp-h);
