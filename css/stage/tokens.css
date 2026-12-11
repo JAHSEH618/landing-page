@@ -1,0 +1,120 @@
+:root {
+  --surface: #f4f5f7;
+  --surface-raised: #ffffff;
+  --field: #dce5eb;
+  --field-2: #e3ebf0;
+  --alu-100: #e7e8ea;
+  --alu-300: #c8cbcf;
+  --ink: #0f1114;
+  --ink-soft: #2b3037;
+  --ink-muted: #575c63;
+  --line: #dadde1;
+  --line-strong: #878c93;
+  --signal: #ff5a1a;
+  --signal-line: #d9450c;
+  --signal-text: #b53d09;
+  --font-sans:
+    "Source Han Sans SC",
+    "Noto Sans SC",
+    -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  --font-mono:
+    ui-monospace,
+    "SF Mono",
+    Menlo,
+    "JetBrains Mono",
+    monospace;
+  --display-hero-size: 120px;
+  --display-hero-lh: 1.05;
+  --display-hero-weight: 600;
+  --display-hero-tracking: -0.01em;
+  --display-size: 80px;
+  --display-lh: 1.08;
+  --display-weight: 600;
+  --display-tracking: -0.01em;
+  --headline-size: 48px;
+  --headline-lh: 1.15;
+  --headline-weight: 600;
+  --title-size: 28px;
+  --title-lh: 1.3;
+  --title-weight: 600;
+  --body-large-size: 21px;
+  --body-large-lh: 1.6;
+  --body-large-weight: 400;
+  --body-size: 17px;
+  --body-lh: 1.65;
+  --body-weight: 400;
+  --caption-size: 14px;
+  --caption-lh: 1.5;
+  --caption-weight: 500;
+  --label-mono-size: 13px;
+  --label-mono-lh: 1.4;
+  --label-mono-weight: 500;
+  --label-mono-tracking: 0.02em;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 120px;
+  --radius-sm: 8px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --stroke-line: 6px;
+  --stroke-focus: 2px;
+  --stroke-hair: 1px;
+}
+.display-hero {
+  font-family: var(--font-sans);
+  font-size: var(--display-hero-size);
+  line-height: var(--display-hero-lh);
+  font-weight: var(--display-hero-weight);
+  letter-spacing: var(--display-hero-tracking);
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: var(--display-size);
+  line-height: var(--display-lh);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+}
+.headline {
+  font-family: var(--font-sans);
+  font-size: var(--headline-size);
+  line-height: var(--headline-lh);
+  font-weight: var(--headline-weight);
+}
+.title {
+  font-family: var(--font-sans);
+  font-size: var(--title-size);
+  line-height: var(--title-lh);
+  font-weight: var(--title-weight);
+}
+.body-large {
+  font-family: var(--font-sans);
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-lh);
+  font-weight: var(--body-large-weight);
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: var(--body-weight);
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: var(--caption-size);
+  line-height: var(--caption-lh);
+  font-weight: var(--caption-weight);
+}
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: var(--label-mono-size);
+  line-height: var(--label-mono-lh);
+  font-weight: var(--label-mono-weight);
+  letter-spacing: var(--label-mono-tracking);
+}

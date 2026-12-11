@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only dark">
+<title>EdgeBox</title>
+<link rel="icon" href="data:,">
+
+<script>
+(function() {
+  var d = document.documentElement, mm = window.matchMedia, cs = window.CSS;
+  var ok = !!(cs && cs.supports && cs.supports("height", "100svh") && cs.supports("overflow", "clip") && cs.supports("selector(:is(a))"));
+  if (!ok) return;
+  var reduce = !!(mm && mm("(prefers-reduced-motion: reduce)").matches);
+  var short = !!(mm && mm("(max-height: 499.98px)").matches);
+  var isStatic = reduce || short || /[?&]static(=|&|$)/.test(location.search);
+  d.classList.add(isStatic ? "sb-static" : "sb-motion");
+  window.addEventListener("load", function() {
+    if (!d.classList.contains("sb-ready")) d.classList.remove("sb-static", "sb-motion");
+  });
+})();
+</script>
+
+<link rel="stylesheet" href="css/stage/tokens.css">
+<link rel="stylesheet" href="css/stage/bundle.css">
+<link rel="stylesheet" href="css/stage/page.css">
+<link rel="stylesheet" href="css/old/agents.css">
+<link rel="stylesheet" href="css/old/apply.css?v=1210t">
+<link rel="stylesheet" href="css/wind.css?v=1208n">
+<link rel="stylesheet" href="css/rest.css?v=1211w3b">
+
+<noscript><style>
+noscript[data-pic] {
+  display: contents;
+}
+</style></noscript>
+<script src="js/imgload.js?v=1211i1" defer></script>
+<script src="js/smooth.js?v=1211w2a" defer></script>
+<script src="js/stage.js?v=1211i1" defer></script>
+<script src="js/blast.js?v=1211sm10" defer></script>
+<script src="js/work-doc.js?v=1210s3" defer></script>
+<script src="js/work.js?v=1211sm1" defer></script>
+<script src="js/deck.js?v=1211i1" defer></script>
+<script src="js/explode.js?v=1211i1" defer></script>
+<script src="js/heat.js" defer></script>
+<script src="js/agents.js?v=1211s2" defer></script>
+<script src="js/apply.js?v=1211sm1" defer></script>
+<script src="js/glow.js?v=1211sm1" defer></script>
+<script src="js/rise.js?v=1211i2" defer></script>
+
+<script src="js/restore.js?v=1211sm1" defer></script>
+</head>
+<body>
+<main>
+
+  <div class="sb-stage-wrap" id="sb-wrap">
+    <div class="sb-stage" id="sb-stage">
+
+      <header class="sb-hero" id="sb-hero">
+        <h1 class="sb-hero__big" id="sb-big">EdgeBox</h1>
+        <p class="sb-hero__sub" id="sb-sub"><span class="sb-hero__sub-one sb-nb">AI 进驻办公室。</span><span class="sb-hero__sub-two sb-nb">每一页，只留在该留的地方。</span></p>
+        <div class="sb-hero__go" id="sb-go"><a class="sb-button" href="#apply">申请首批</a></div>
+      </header>
+      <div class="sb-frame" id="sb-frame">
+        <div class="sb-photo" id="sb-photo">
+
+          <picture class="sb-photo__hero">
+            <img src="img/1211/hero-dk3-1920.jpg" srcset="img/1211/hero-dk3-1280.jpg 1280w, img/1211/hero-dk3-1920.jpg 1920w, img/1211/hero-dk3-2880.jpg 2880w, img/1211/hero-dk3-3840.jpg 3840w" sizes="(min-width: 60rem) and (min-height: 520px) and (max-height: 1500px) and (hover: hover) and (pointer: fine) 184vw, 501vw" width="3840" height="2160" fetchpriority="high" alt="盒子正对放在深色台面上，正面一道竖着的橙色灯条">
+          </picture>
+          <picture class="sb-photo__near-pic">
+            <img class="sb-photo__near" id="sb-near-live" data-src="img/1211/near-dk3-2952.jpg" data-srcset="img/1211/near-dk3-2952.jpg 1x, img/1211/near-dk3-4428.jpg 2x" decoding="async" alt="" aria-hidden="true">
+          </picture>
+        </div>
+        <i class="sb-veil" id="sb-veil" aria-hidden="true"></i>
+      </div>
+
+      <div class="sb-band" id="sb-band" aria-hidden="true">
+        <div class="sb-band__line" id="sb-band-line"><i class="sb-band__end"></i><i class="sb-band__mid"></i><i class="sb-band__end"></i></div>
+        <div class="sb-band__signal" id="sb-band-signal"><i class="sb-band__end"></i><i class="sb-band__mid"></i><i class="sb-band__end"></i></div>
+      </div>
+      <div class="sb-slot" id="sb-slot" aria-hidden="true"><i class="sb-slot__line" id="sb-slot-line"></i></div>
+    </div>
+    <figure class="sb-near" id="sb-near">
+      <div class="sb-near__layer" id="sb-near-layer">
+        <picture class="sb-near__under" id="sb-near-under" aria-hidden="true">
+          <img src="img/1211/hero-dk3-1920.jpg" srcset="img/1211/hero-dk3-1280.jpg 1280w, img/1211/hero-dk3-1920.jpg 1920w, img/1211/hero-dk3-2880.jpg 2880w, img/1211/hero-dk3-3840.jpg 3840w" sizes="(min-width: 60rem) and (min-height: 520px) and (max-height: 1500px) and (hover: hover) and (pointer: fine) 184vw, 501vw" width="3840" height="2160" loading="lazy" decoding="async" alt="">
+        </picture>
+        <noscript data-pic><picture class="sb-near__pic">
+          <img id="sb-near-img" src="img/1211/near-dk3-2952.jpg" srcset="img/1211/near-dk3-2952.jpg 1x, img/1211/near-dk3-4428.jpg 2x" width="1476" height="1476" loading="lazy" decoding="async" alt="盒子正面灯条的近景">
+        </picture></noscript>
+      </div>
+    </figure>
+  </div>
+
+  <div class="sb-s3 sb-line sb-line--split sb-line--ticks" id="sb-s3">
+    <section class="sb-sec sb-sec--test" aria-labelledby="sb-t3">
+      <div class="sb-stop sb-stop--head">
+        <p class="sb-stop__name sb-vh">模型</p>
+        <div class="sb-stop__text">
+          <h2 class="sb-sec__title sb-count" id="sb-t3"><span class="sb-count__num">120B </span><span class="sb-count__rest">本机想跑就跑。</span></h2>
+          <p class="sb-sec__lead"><span class="sb-nb">128GB 起步，</span><span class="sb-nb">120B 级的开源模型也装得下。</span></p>
+        </div>
+      </div>
+      <div class="blast models" id="blast">
+        <i class="blast__flash" aria-hidden="true"></i>
+        <i class="blast__ring" aria-hidden="true"></i>
+        <i class="blast__ring blast__ring--2" aria-hidden="true"></i>
+        <div class="blast__sparks" aria-hidden="true"></div>
+        <i class="blast__core" aria-hidden="true"></i>
+
+        <ul class="blast__tiles" id="roster" aria-label="适配的模型">
+          <li class="tile" data-in="a b" style="--i:0"><span class="tile__float"><span class="tile__face"><img src="img/logos/ling.svg" alt="" width="48" height="48"></span><span class="tile__name">Ling-3.2-air</span><span class="tile__num">124B-A5.5B</span></span></li>
+          <li class="tile" data-in="b" style="--i:1"><span class="tile__float"><span class="tile__face"><img src="img/logos/qwen.svg" alt="" width="48" height="48"></span><span class="tile__name">Qwen4</span><span class="tile__num">35B-A3B</span></span></li>
+          <li class="tile" data-in="b" style="--i:2"><span class="tile__float"><span class="tile__face"><img src="img/logos/thinking-machines.png" alt="" width="48" height="48"></span><span class="tile__name">Inkling 2 Mini</span><span class="tile__num">26B-A3.4B</span></span></li>
+          <li class="tile" data-in="b" style="--i:3"><span class="tile__float"><span class="tile__face"><img src="img/logos/qwen.svg" alt="" width="48" height="48"></span><span class="tile__name">Qwen3.8</span><span class="tile__num">27B</span></span></li>
+          <li class="tile" data-in="a b" style="--i:4"><span class="tile__float"><span class="tile__face"><img src="img/logos/nvidia.svg" alt="" width="48" height="48"></span><span class="tile__name">Nemotron 3.5</span><span class="tile__num">120B-A12B</span></span></li>
+          <li class="tile tile--long" data-in="" style="--i:5"><span class="tile__float"><span class="tile__face"><img src="img/logos/ifm.png" alt="" width="48" height="48"></span><span class="tile__name">K2 Horizon</span><span class="tile__num">7B · 32B · 36B-A4B</span></span></li>
+          <li class="tile" data-in="b" style="--i:6"><span class="tile__float"><span class="tile__face"><img src="img/logos/meta.svg" alt="" width="48" height="48"></span><span class="tile__name">Muse Glimmer</span><span class="tile__num">30B</span></span></li>
+          <li class="tile" data-in="" style="--i:7"><span class="tile__float"><span class="tile__face"><img src="img/logos/openbmb-alpha.png" alt="" width="48" height="48"></span><span class="tile__name">MiniCPM5</span><span class="tile__num">15B-A2.5B</span></span></li>
+        </ul>
+        <div class="blast__claims" role="group" aria-label="八个模型里的两件事">
+          <div class="blast__pager" aria-hidden="true"><i></i><i></i></div>
+        <button class="claim claim--a" type="button" data-set="a" aria-controls="roster">
+          <span class="claim__fig"><b data-to="81.3" data-d="1">81.3</b><small>GB</small></span>
+          <span class="claim__txt">八个里最大的 Ling-3.2-air，<span class="nb">装进去还剩 <b data-to="46.7" data-d="1">46.7</b>GB。</span></span>
+        </button>
+        <button class="claim claim--b" type="button" data-set="b" aria-controls="roster">
+          <span class="claim__fig"><b data-to="6" data-d="0">6</b><small>个能看图</small></span>
+          <span class="claim__txt">照片和扫描件，过目成文。<span class="nb">K2 Horizon、MiniCPM5 只读文字。</span></span>
+        </button>
+        </div>
+      </div>
+      <i class="blast__run" aria-hidden="true"></i>
+    </section>
+  </div>
+
+  <section class="work models" id="work" aria-label="能做的任务">
+    <div class="work__stage">
+      <div class="work__scene" aria-hidden="true">
+        <div class="work__sheets"></div>
+        <div class="work__keep"></div>
+        <i class="work__line"><i class="work__pulse"></i></i>
+      </div>
+      <div class="work__text">
+        <div class="work__pager" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <ol class="work__list">
+
+          <li class="task"><p class="task__name">看图</p><p class="task__say"><span class="nb">照片和扫描件，</span><span class="nb">过目成文。</span></p></li>
+          <li class="task"><p class="task__name">抽取填表</p><p class="task__say"><span class="nb">合同、报告里的</span><span class="nb">字段，</span><span class="nb">一表收齐。</span></p></li>
+          <li class="task"><p class="task__name">长材料</p><p class="task__say"><span class="nb">6.4 万 token，</span><span class="nb">一气读完。</span></p></li>
+          <li class="task"><p class="task__name">调用工具</p><p class="task__say"><span class="nb">读写文件，</span><span class="nb">步步为营。</span></p></li>
+          <li class="task"><p class="task__name">对照审查</p><p class="task__say"><span class="nb">按制度逐条审</span><span class="nb">合同、案卷，</span><span class="nb">处处有据。</span></p></li>
+          <li class="task"><p class="task__name">核数汇总</p><p class="task__say"><span class="nb">散落的数字，</span><span class="nb">归拢算清。</span></p></li>
+        </ol>
+        <div class="work__close">
+          <p class="work__close-one"><span class="nb">涉密材料留在本机，</span><span class="nb">其余交给云端。</span></p>
+          <p class="work__close-two"><span class="nb">新的行业 Agent，</span><span class="nb">随装随用。</span></p>
+        </div>
+      </div>
+    </div>
+    <i class="work__run" aria-hidden="true"></i>
+  </section>
+
+  <section class="sb-sec sb-sec--agents agents" id="agents" aria-labelledby="sb-t4">
+    <div class="agents__stage models">
+      <div class="sb-head agents__head">
+        <p class="sb-head__name sb-vh">行业 Agent</p>
+        <h2 class="sb-sec__title" id="sb-t4"><span class="sb-ln">最耗时的工作，</span><span class="sb-ln">交给专属 Agent。</span></h2>
+        <p class="sb-sec__lead"><span class="sb-nb">一项工作，</span><span class="sb-nb">一个 Agent。</span></p>
+      </div>
+      <ol class="sb-bento agents__ring">
+        <li class="sb-tile sb-tile--big" style="--k:0">
+          <noscript data-pic><picture class="sb-tile__img"><source media="(max-width: 759.98px)" srcset="img/agent-thesis-p-828.jpg 828w, img/agent-thesis-p-1242.jpg 1242w, img/agent-thesis-p-1656.jpg 1656w" sizes="100vw"><img src="img/1211/agent-thesis-w-1792.jpg" srcset="img/1211/agent-thesis-w-1792.jpg 1792w, img/1211/agent-thesis-w-2688.jpg 2688w, img/1211/agent-thesis-w-3072.jpg 3072w, img/1211/agent-thesis-w-3584.jpg 3584w" sizes="max(100vw, 196vh)" width="3840" height="2160" loading="lazy" decoding="async" alt="深夜的台灯下，一桌改满红笔的论文稿和图表，旁边一台铝色方盒子"></picture></noscript>
+          <div class="sb-tile__text">
+            <h3 class="sb-tile__name"><span class="sb-ln">发表前核验</span> <span class="sb-ln">Agent</span></h3>
+            <p class="sb-tile__say"><span class="sb-nb">每张图表，</span><span class="sb-nb">追根溯源。</span></p>
+            <p class="sb-tile__kind">高校课题组、科研院所</p>
+          </div>
+          <template class="sb-tile__demo" data-agent="research"><ol><li><b>读</b>论文稿和原始数据</li><li><b>查</b>每张图表能否对回原始数据</li><li><b>交</b>疑点清单和备案表</li></ol></template>
+        </li>
+        <li class="sb-tile" style="--k:1">
+          <noscript data-pic><picture class="sb-tile__img"><source media="(max-width: 759.98px)" srcset="img/agent-gov-p-828.jpg 828w, img/agent-gov-p-1242.jpg 1242w, img/agent-gov-p-1656.jpg 1656w" sizes="100vw"><img src="img/1211/agent-gov-w-1792.jpg" srcset="img/1211/agent-gov-w-1792.jpg 1792w, img/1211/agent-gov-w-2688.jpg 2688w, img/1211/agent-gov-w-3072.jpg 3072w, img/1211/agent-gov-w-3584.jpg 3584w" sizes="max(100vw, 196vh)" width="3840" height="2160" loading="lazy" decoding="async" alt="办公桌上一台铝色方盒子，背后是一排档案盒"></picture></noscript>
+          <div class="sb-tile__text">
+            <h3 class="sb-tile__name"><span class="sb-ln">案卷评查</span> <span class="sb-ln">Agent</span></h3>
+            <p class="sb-tile__say"><span class="sb-nb">执法案卷，</span><span class="sb-nb">从抽查到全查。</span></p>
+            <p class="sb-tile__kind">政府职能部门</p>
+          </div>
+          <template class="sb-tile__demo" data-agent="gov"><ol><li><b>读</b>执法案卷和评查标准</li><li><b>查</b>合法、相当、完整</li><li><b>交</b>问题清单和扣分建议</li></ol></template>
+        </li>
+        <li class="sb-tile" style="--k:2">
+          <noscript data-pic><picture class="sb-tile__img"><source media="(max-width: 759.98px)" srcset="img/agent-corp-p-828.jpg 828w, img/agent-corp-p-1242.jpg 1242w, img/agent-corp-p-1656.jpg 1656w" sizes="100vw"><img src="img/1211/agent-corp-w-1792.jpg" srcset="img/1211/agent-corp-w-1792.jpg 1792w, img/1211/agent-corp-w-2688.jpg 2688w, img/1211/agent-corp-w-3072.jpg 3072w, img/1211/agent-corp-w-3584.jpg 3584w" sizes="max(100vw, 196vh)" width="3840" height="2160" loading="lazy" decoding="async" alt="百叶窗下的办公桌上一台铝色方盒子，旁边是一台笔记本电脑"></picture></noscript>
+          <div class="sb-tile__text">
+            <h3 class="sb-tile__name"><span class="sb-ln">安检复核</span> <span class="sb-ln">Agent</span></h3>
+            <p class="sb-tile__say"><span class="sb-nb">入户安检照片，</span><span class="sb-nb">一张不漏。</span></p>
+            <p class="sb-tile__kind">企业职能部门</p>
+          </div>
+          <template class="sb-tile__demo" data-agent="corp"><ol><li><b>读</b>入户安检照片和拍照要求</li><li><b>查</b>每一张有没有漏查、假合格</li><li><b>交</b>漏查和假合格清单</li></ol></template>
+        </li>
+        <li class="sb-tile" style="--k:3">
+          <noscript data-pic><picture class="sb-tile__img"><source media="(max-width: 759.98px)" srcset="img/agent-law-p-828.jpg 828w, img/agent-law-p-1242.jpg 1242w, img/agent-law-p-1656.jpg 1656w" sizes="100vw"><img src="img/1211/agent-law-w-1792.jpg" srcset="img/1211/agent-law-w-1792.jpg 1792w, img/1211/agent-law-w-2688.jpg 2688w, img/1211/agent-law-w-3072.jpg 3072w, img/1211/agent-law-w-3584.jpg 3584w" sizes="max(100vw, 196vh)" width="3840" height="2160" loading="lazy" decoding="async" alt="夜里的会议桌上一台铝色方盒子，后面三台笔记本电脑开着"></picture></noscript>
+          <div class="sb-tile__text">
+            <h3 class="sb-tile__name"><span class="sb-ln">文书起草</span> <span class="sb-ln">Agent</span></h3>
+            <p class="sb-tile__say"><span class="sb-nb">先出初稿，</span><span class="sb-nb">每段有据。</span></p>
+            <p class="sb-tile__kind">律所、企业法务</p>
+          </div>
+          <template class="sb-tile__demo" data-agent="law"><ol><li><b>读</b>案情材料和文书模板</li><li><b>查</b>每段事实能否对回证据</li><li><b>交</b>文书初稿和出处清单</li></ol></template>
+        </li>
+      </ol>
+      <div class="agents__pager" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <i class="agents__line" aria-hidden="true"><i class="agents__pulse"></i></i>
+      <i class="agents__scan" aria-hidden="true"></i>   
+    </div>
+    <i class="agents__run" aria-hidden="true"></i>
+  </section>
+
+  <section class="sb-sec sb-sec--place" aria-labelledby="sb-t5">
+
+    <i class="place__line" aria-hidden="true"></i>
+    <div class="sb-head">
+      <p class="sb-head__name sb-vh">放在办公室里</p>
+      <h2 class="sb-sec__title" id="sb-t5"><span class="sb-ln">128GB 的</span> <span class="sb-ln">AI 主机，</span><span class="sb-ln">只占一个桌角。</span></h2>
+      <p class="sb-sec__lead"><span class="sb-nb">人手一个工作台，</span><span class="sb-nb">整间办公室共用一台。</span></p>
+    </div>
+
+    <div class="sb-xp" id="sb-xp">
+      <div class="sb-xp__stage" id="sb-xp-stage">
+        <canvas class="sb-xp__canvas" id="sb-xp-canvas" aria-hidden="true"></canvas>
+        <canvas class="sb-xp__fx" id="sb-xp-fx" aria-hidden="true"></canvas>
+        <figure class="sb-scene">
+          <noscript data-pic><picture class="sb-scene__pic">
+
+            <source media="(min-aspect-ratio: 1/1)" srcset="img/s5/desk-r2-1280.jpg 1280w, img/s5/desk-r2-1920.jpg 1920w, img/s5/desk-r2-2880.jpg 2880w, img/s5/desk-r2-3840.jpg 3840w" sizes="max(100vw, 207vh)" width="3840" height="1859">
+            <img src="img/s5/desk-r2-p-1620.jpg" width="1620" height="2160" loading="lazy" decoding="async" alt="深色桌角放着一台铝色方盒子，正面一道橙色竖灯照在木纹桌面上">
+          </picture></noscript>
+        </figure>
+
+        <p class="sb-xp__say">盒子从底面和右侧吸进冷风，热风从背后排出。拆开的盒子：一体铝机壳、散热模组、核心板、固态硬盘和悬浮底座，从上到下分开悬着。</p>
+
+        <div class="sb-xp__cap" aria-hidden="true">
+
+          <div class="sb-xp__lede sb-xp__lede--air">
+            <p class="sb-xp__lede-t"><span class="sb-nb">火力全开，</span><span class="sb-nb">依旧冷静。</span></p>
+            <p class="sb-xp__lede-s"><span class="sb-nb">为整日满载而生。</span></p>
+          </div>
+          <div class="sb-xp__lede sb-xp__lede--xp">
+            <p class="sb-xp__lede-t"><span class="sb-nb">拆开看，</span><span class="sb-nb">每一层</span><span class="sb-nb">都有讲究。</span></p>
+          </div>
+          <div class="sb-xp__tags">
+            <div class="sb-xp__tag" data-part="shell"><i class="sb-xp__tag-line"></i><i class="sb-xp__tag-dot"></i><p class="sb-xp__tag-text"><span class="sb-xp__tag-name">一体铝机壳</span><span class="sb-xp__tag-note">每一道线条，都在散热。</span></p></div>
+            <div class="sb-xp__tag" data-part="thermal"><i class="sb-xp__tag-line"></i><i class="sb-xp__tag-dot"></i><p class="sb-xp__tag-text"><span class="sb-xp__tag-name">散热模组</span><span class="sb-xp__tag-note">热量，直送背后。</span></p></div>
+            <div class="sb-xp__tag" data-part="board"><i class="sb-xp__tag-line"></i><i class="sb-xp__tag-dot"></i><p class="sb-xp__tag-text"><span class="sb-xp__tag-name">核心板</span><span class="sb-xp__tag-note">统一内存，举重若轻。</span></p></div>
+            <div class="sb-xp__tag" data-part="ssd1"><i class="sb-xp__tag-line"></i><i class="sb-xp__tag-dot"></i><p class="sb-xp__tag-text"><span class="sb-xp__tag-name">固态硬盘 ×2</span><span class="sb-xp__tag-note">留足余地。</span></p></div>
+            <div class="sb-xp__tag" data-part="base"><i class="sb-xp__tag-line"></i><i class="sb-xp__tag-dot"></i><p class="sb-xp__tag-text"><span class="sb-xp__tag-name">悬浮底座</span><span class="sb-xp__tag-note">底气十足。</span></p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-xp__plate-cap" data-from="air" aria-hidden="true"></div>
+      <figure class="sb-xp__heat" role="img" aria-label="盒子从底面和右侧吸进冷风，热风从背后排出。">
+        <canvas class="sb-xp__heat-base" aria-hidden="true"></canvas>
+        <canvas class="sb-xp__heat-fx" aria-hidden="true"></canvas>
+      </figure>
+
+      <div class="sb-xp__plate-cap" data-from="xp" aria-hidden="true"></div>
+      <figure class="sb-xp__still">
+
+        <noscript><img src="img/1211/xp/xp-800-064.jpg" srcset="img/1211/xp/xp-800-064.jpg 800w, img/1211/xp/xp-1200-064.jpg 1200w" sizes="(min-width: 60rem) 42vw, 100vw" width="1200" height="1600" loading="lazy" decoding="async" alt="拆开的盒子：一体铝机壳、散热模组、核心板、固态硬盘和悬浮底座，从上到下分开悬着。"></noscript>
+
+        <div class="sb-xp__tags sb-xp__tags--plate" aria-hidden="true"></div>
+      </figure>
+      <p class="sb-xp__names" aria-hidden="true"></p>
+    </div>
+
+    <div class="sb-detail" id="fins">
+
+      <figure class="sb-fins" data-bar="0.586 0.4694 1" data-slot="0.5835 0.4709" data-bar-p="0.506 0.4694 1" data-slot-p="0.5004 0.4709">
+        <noscript data-pic><picture class="sb-fins__ext" aria-hidden="true">
+          <source media="(min-aspect-ratio: 1/1)" srcset="img/fins-r3-ext-1920.jpg 1920w, img/fins-r3-ext-3840.jpg 3840w" sizes="100vw" width="3840" height="2672">
+          <img loading="lazy" decoding="async" alt="">
+        </picture></noscript>
+        <noscript data-pic><picture class="sb-fins__off" aria-hidden="true">
+          <source media="(min-aspect-ratio: 1/1)" srcset="img/fins-r3-off-1920.jpg 1920w, img/fins-r3-off-3840.jpg 3840w" sizes="100vw" width="3840" height="2160">
+          <img src="img/fins-r3-off-p-828.jpg" srcset="img/fins-r3-off-p-828.jpg 828w, img/fins-r3-off-p-1242.jpg 1242w, img/fins-r3-off-p-1620.jpg 1620w" sizes="max(100vw, 75vh)" width="1620" height="2160" loading="lazy" decoding="async" alt="">
+        </picture></noscript>
+        <noscript data-pic><picture class="sb-fins__on">
+          <source media="(min-aspect-ratio: 1/1)" srcset="img/fins-r3-1920.jpg 1920w, img/fins-r3-3840.jpg 3840w" sizes="100vw" width="3840" height="2160">
+          <img src="img/fins-r3-p-828.jpg" srcset="img/fins-r3-p-828.jpg 828w, img/fins-r3-p-1242.jpg 1242w, img/fins-r3-p-1620.jpg 1620w" sizes="max(100vw, 75vh)" width="1620" height="2160" loading="lazy" decoding="async" alt="盒子顶部的鳍片和边缘，正面一道亮着的橙色竖灯">
+        </picture></noscript>
+        <i class="fins__line" aria-hidden="true"><i class="fins__pulse"></i></i>
+
+        <figcaption class="sb-fins__cap"><span class="sb-nb">橙灯亮着，</span><span class="sb-nb">数据就在本机。</span></figcaption>
+      </figure>
+      <i class="fins__run" aria-hidden="true"></i>
+    </div>
+
+  </section>
+
+  <section class="sb-apply" id="apply" aria-labelledby="sb-t6">
+
+    <div class="apply__rise"><img class="apply__frame" alt="深色影棚里三台铝色方盒子斜着排开，正面的橙色竖灯都亮着" decoding="sync"></div>
+    <div class="sb-apply__inner">
+
+      <figure class="sb-apply__fig">
+        <noscript><picture>
+          <source media="(min-width: 60rem) and (min-height: 520px) and (max-height: 1500px) and (hover: hover) and (pointer: fine)" srcset="img/apply-dk-1920.jpg 1920w, img/apply-dk-2880.jpg 2880w, img/apply-dk-3840.jpg 3840w" sizes="min(1792px, 100vw - 128px)" width="3840" height="2160">
+          <img src="img/apply-dk-p-828.jpg" srcset="img/apply-dk-p-828.jpg 828w, img/apply-dk-p-1242.jpg 1242w, img/apply-dk-p-1656.jpg 1656w, img/apply-dk-p-2700.jpg 2700w" sizes="(min-width: 40rem) min(1792px, 100vw - 128px), calc(100vw - 48px)" width="2700" height="2160" loading="lazy" decoding="async" alt="深色影棚里几台铝色方盒子斜着排开，正面的橙色竖灯都亮着" data-alt-wide="深色影棚里三台铝色方盒子斜着排开，正面的橙色竖灯都亮着">
+        </picture></noscript>
+
+      </figure>
+      <h2 class="sb-apply__title" id="sb-t6"><span class="sb-nb">首批 EdgeBox，</span><span class="sb-nb">只给几家。</span></h2>
+
+      <p class="sb-apply__say"><span class="sb-nb">告诉我们，</span><span class="sb-nb">你们最耗时的一项工作。</span><span class="sb-nb">入选之后，</span><span class="sb-nb">我们先做出来给你们看；</span><span class="sb-nb">开放试用，</span><span class="sb-nb">你们最先上手。</span></p>
+
+      <div class="sb-apply__go"><a class="sb-pill" href="#apply" id="sb-apply-go"><span class="sb-pill__t">申请加入首批</span><svg class="sb-pill__chev" viewBox="0 0 8 14" aria-hidden="true" focusable="false"><path d="M1.5 1.5L6.5 7l-5 5.5"/></svg></a></div>
+    </div>
+
+    <dialog class="sb-ap" id="sb-ap" aria-labelledby="sb-ap-title">
+      <div class="sb-ap__head">
+        <h2 class="sb-ap__title" id="sb-ap-title">申请首批 EdgeBox</h2>
+        <button type="button" class="sb-ap__x" aria-label="关闭" data-ap-close><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
+      </div>
+      <form class="sb-ap__form" method="dialog" novalidate>
+        <div class="sb-ap__field">
+          <label for="sb-ap-org">公司或机构</label>
+          <input class="sb-ap__input" id="sb-ap-org" name="organization" type="text" maxlength="100" autocomplete="organization" placeholder="例如：某大学某学院" required autofocus>
+          <p class="sb-ap__err" id="sb-ap-org-err" hidden>请填写公司或机构</p>
+        </div>
+        <div class="sb-ap__field">
+          <label for="sb-ap-name">联系人</label>
+          <input class="sb-ap__input" id="sb-ap-name" name="name" type="text" maxlength="100" autocomplete="name" required>
+          <p class="sb-ap__err" id="sb-ap-name-err" hidden>请填写联系人</p>
+        </div>
+        <div class="sb-ap__field">
+          <label for="sb-ap-reach">手机或邮箱</label>
+          <input class="sb-ap__input" id="sb-ap-reach" name="contact" type="text" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+
+          <p class="sb-ap__err" id="sb-ap-reach-err" hidden>请填写手机或邮箱</p>
+        </div>
+        <div class="sb-ap__field">
+          <label for="sb-ap-work">你们最耗时的一项工作</label>
+          <textarea class="sb-ap__input" id="sb-ap-work" name="work" rows="4" maxlength="1000" placeholder="例如：投稿前，把每张图表对回原始数据" required></textarea>
+          <p class="sb-ap__err" id="sb-ap-work-err" hidden>请填写你们最耗时的一项工作</p>
+        </div>
+        <div class="sb-ap__hp" aria-hidden="true">
+          <label for="sb-ap-site">网站</label>
+          <input id="sb-ap-site" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="sb-ap__note">你们填的信息只用于联系你们、安排首批试用。</p>
+        <p class="sb-ap__err" id="sb-ap-fail" role="alert" hidden>没有发出去，请稍后再试。</p>
+        <button type="submit" class="sb-pill sb-ap__submit"><span class="sb-pill__t sb-ap__submit-t">提交申请</span><svg class="sb-pill__chev" viewBox="0 0 8 14" aria-hidden="true" focusable="false"><path d="M1.5 1.5L6.5 7l-5 5.5"/></svg><svg class="sb-ap__spin" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" opacity="0.25"/><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 37"/></svg></button>
+      </form>
+      <div class="sb-ap__done" hidden>
+        <svg class="sb-ap__check" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="sb-ap__check-ring" cx="32" cy="32" r="30" fill="none" stroke-width="1.5"/><path class="sb-ap__check-mark" d="M20 33l8.5 8.5L45 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
+        <p class="sb-ap__done-t" id="sb-ap-done-t">申请已收到。</p>
+
+        <p class="sb-ap__done-s" id="sb-ap-done-s">我们会尽快联系你们。</p>
+        <button type="button" class="sb-pill sb-ap__close" data-ap-close aria-describedby="sb-ap-done-t sb-ap-done-s"><span class="sb-pill__t">关闭</span></button>
+      </div>
+    </dialog>
+  </section>
+
+</main>
+<i class="sb-probe" id="sb-probe" aria-hidden="true"></i>
+</body>
+</html>
