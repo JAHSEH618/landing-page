@@ -6,9 +6,9 @@ const MAX_LEN = {
   id: 80,
 };
 
-function json(data, status = 200) {
+function json(data, status) {
   return new Response(JSON.stringify(data), {
-    status,
+    status: status || 200,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
@@ -21,8 +21,18 @@ function clean(value, max) {
   return value.trim().slice(0, max);
 }
 
+function readEnv(context) {
+  if (context && context.env && typeof context.env === "object") {
+    return context.env;
+  }
+  if (typeof env !== "undefined" && env && typeof env === "object") {
+    return env;
+  }
+  return {};
+}
+
 async function signFeishu(timestamp, secret) {
-  const keyData = new TextEncoder().encode(`${timestamp}\n${secret}`);
+  const keyData = new TextEncoder().encode(timestamp + "\n" + secret);
   const cryptoKey = await crypto.subtle.importKey(
     "raw",
     keyData,
@@ -33,7 +43,9 @@ async function signFeishu(timestamp, secret) {
   const sig = await crypto.subtle.sign("HMAC", cryptoKey, new Uint8Array(0));
   let binary = "";
   const bytes = new Uint8Array(sig);
-  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
   return btoa(binary);
 }
 
@@ -44,15 +56,25 @@ function formatTime(date) {
     .slice(0, 19);
 }
 
-export async function onRequestPost(context) {
+export async function onRequest(context) {
   try {
     const request = context && context.request;
-    const env = (context && context.env) || {};
+    if (!request) {
+      return json({ ok: false, error: "missing_request" }, 500);
+    }
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204 });
+    }
+
+    if (request.method !== "POST") {
+      return json({ ok: false, error: "method_not_allowed", method: request.method }, 405);
+    }
 
     let body;
     try {
       body = await request.json();
-    } catch {
+    } catch (e) {
       return json({ ok: false, error: "invalid_json" }, 400);
     }
 
@@ -75,7 +97,8 @@ export async function onRequestPost(context) {
       return json({ ok: false, error: "missing_fields" }, 400);
     }
 
-    const webhookUrl = env.FEISHU_WEBHOOK_URL;
+    const envVars = readEnv(context);
+    const webhookUrl = envVars.FEISHU_WEBHOOK_URL;
     if (!webhookUrl) {
       return json({ ok: false, error: "webhook_not_configured" }, 500);
     }
@@ -84,10 +107,13 @@ export async function onRequestPost(context) {
       (request.headers &&
         (request.headers.get("eo-connecting-ip") ||
           request.headers.get("x-forwarded-for"))) ||
-      context.clientIp ||
+      (context && context.clientIp) ||
       "";
 
     const time = formatTime(new Date());
+    const meta = ["时间：" + time + " (UTC+8)"];
+    if (id) meta.push("ID：" + id);
+    if (ip) meta.push("IP：" + ip);
 
     const payload = {
       msg_type: "interactive",
@@ -102,10 +128,10 @@ export async function onRequestPost(context) {
             text: {
               tag: "lark_md",
               content: [
-                `**公司/机构**：${organization}`,
-                `**联系人**：${name}`,
-                `**手机/邮箱**：${contact}`,
-                `**最耗时工作**：\n${work}`,
+                "**公司/机构**：" + organization,
+                "**联系人**：" + name,
+                "**手机/邮箱**：" + contact,
+                "**最耗时工作**：\n" + work,
               ].join("\n"),
             },
           },
@@ -114,13 +140,7 @@ export async function onRequestPost(context) {
             elements: [
               {
                 tag: "plain_text",
-                content: [
-                  `时间：${time} (UTC+8)`,
-                  id ? `ID：${id}` : "",
-                  ip ? `IP：${ip}` : "",
-                ]
-                  .filter(Boolean)
-                  .join("  |  "),
+                content: meta.join("  |  "),
               },
             ],
           },
@@ -128,7 +148,7 @@ export async function onRequestPost(context) {
       },
     };
 
-    const secret = env.FEISHU_WEBHOOK_SECRET;
+    const secret = envVars.FEISHU_WEBHOOK_SECRET;
     if (secret) {
       const timestamp = String(Math.floor(Date.now() / 1000));
       payload.timestamp = timestamp;
@@ -146,27 +166,43 @@ export async function onRequestPost(context) {
         return json({ ok: false, error: "feishu_http_error", status: resp.status }, 502);
       }
 
-      const result = await resp.json().catch(() => null);
-      const code = result && (result.code ?? result.StatusCode);
+      let result = null;
+      try {
+        result = await resp.json();
+      } catch (e) {
+        result = null;
+      }
+
+      const code =
+        result && result.code !== undefined
+          ? result.code
+          : result && result.StatusCode !== undefined
+            ? result.StatusCode
+            : null;
+
       if (code !== 0) {
-        return json({ ok: false, error: "feishu_api_error", code }, 502);
+        return json({ ok: false, error: "feishu_api_error", code: code }, 502);
       }
 
       return json({ ok: true }, 200);
     } catch (err) {
       return json(
-        { ok: false, error: "feishu_request_failed", detail: String((err && err.message) || err) },
+        {
+          ok: false,
+          error: "feishu_request_failed",
+          detail: String((err && err.message) || err),
+        },
         502
       );
     }
   } catch (err) {
     return json(
-      { ok: false, error: "runtime_error", detail: String((err && err.message) || err) },
+      {
+        ok: false,
+        error: "runtime_error",
+        detail: String((err && err.message) || err),
+      },
       500
     );
   }
-}
-
-export async function onRequest() {
-  return json({ ok: false, error: "method_not_allowed" }, 405);
 }
