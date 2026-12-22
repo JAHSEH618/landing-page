@@ -1,0 +1,8 @@
+{
+  "entry": "./esa/index.js",
+  "installCommand": "",
+  "buildCommand": "rm -rf dist && mkdir -p dist && cp -r index.html css js img fonts dist/",
+  "assets": {
+    "directory": "./dist"
+  }
+}
